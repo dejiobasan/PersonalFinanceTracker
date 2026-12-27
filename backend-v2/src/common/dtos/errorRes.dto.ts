@@ -2,31 +2,31 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export class ErrorResponseDto {
   @ApiProperty()
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty()
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty()
-  message: string;
+  message!: string;
 
   @ApiProperty()
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class ThrottlerErrorResponseDto {
   @ApiProperty()
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty()
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty()
-  message: string;
+  message!: string;
 
   @ApiProperty()
-  retryAfter: number;
-  
+  retryAfter!: number;
+
   @ApiProperty()
-  timestamp: string;
+  timestamp!: string;
 }

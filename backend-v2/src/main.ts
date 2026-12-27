@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import 'dotenv/config';
 import { ValidationPipe } from '@nestjs/common';
@@ -11,7 +12,10 @@ import { ResponseInterceptor } from './common/interceptors/response.interceptor'
 import { ThrottlerExceptionFilter } from './common/filters/throttler-exception.filter';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  // Avatars are sent as base64 JSON: 5 MB of image is ~6.7 MB encoded
+  app.useBodyParser('json', { limit: '8mb' });
 
   app.setGlobalPrefix('api/v1');
   app.useGlobalPipes(

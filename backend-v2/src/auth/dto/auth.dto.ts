@@ -8,18 +8,18 @@ import {
   IsOptional,
   IsIn,
 } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class RegisterDto {
   @ApiProperty({ example: 'John Doe' })
   @IsString()
   @IsNotEmpty()
-  name: string;
+  name!: string;
 
   @IsEmail()
   @IsNotEmpty()
   @ApiProperty({ example: 'john.doe@example.com' })
-  email: string;
+  email!: string;
 
   @IsString()
   @IsNotEmpty()
@@ -30,7 +30,7 @@ export class RegisterDto {
       'Password must contain at least one letter and one number, and be at least 8 characters long',
   })
   @ApiProperty({ example: 'Password123' })
-  password: string;
+  password!: string;
 
   @IsString()
   @IsNotEmpty()
@@ -38,9 +38,12 @@ export class RegisterDto {
   @MaxLength(15)
   @Matches(/^[0-9]+$/, { message: 'Phone number must contain only numbers' })
   @ApiProperty({ example: '1234567890' })
-  phoneNumber: string;
+  phoneNumber!: string;
 
-  @ApiProperty({ required: false, example: 'https://example.com/user-image.jpg' })
+  @ApiProperty({
+    required: false,
+    example: 'https://example.com/user-image.jpg',
+  })
   @IsString()
   @IsOptional()
   userImage?: string;
@@ -48,13 +51,13 @@ export class RegisterDto {
 
 export class RegisterUserDataDto {
   @ApiProperty({ example: '12345678-1234-1234-1234-123456789012' })
-  userId: string;
+  userId!: string;
 
   @ApiProperty({ example: 'john.doe@example.com' })
-  email: string;
+  email!: string;
 
   @ApiProperty({ example: 'John Doe' })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     type: String,
@@ -65,59 +68,59 @@ export class RegisterUserDataDto {
   userImage?: string | null;
 
   @ApiProperty({ example: '1234567890' })
-  phoneNumber: string;
+  phoneNumber!: string;
 
   @ApiProperty({ example: false })
-  isVerified: boolean;
+  isVerified!: boolean;
 
   @ApiProperty({ example: 'USER' })
-  role: string;
+  role!: string;
 }
 
 export class RegisterResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 201 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({
     example:
       'User registered successfully, check your email to verify your account',
   })
-  message: string;
+  message!: string;
 
   @ApiProperty({
     type: () => RegisterUserDataDto,
     description: 'User registration data',
   })
-  data: RegisterUserDataDto;
+  data!: RegisterUserDataDto;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class LoginDto {
   @IsEmail()
   @IsNotEmpty()
   @ApiProperty({ example: 'john.doe@example.com' })
-  email: string;
+  email!: string;
 
   @IsString()
   @IsNotEmpty()
   @ApiProperty({ example: 'Password123' })
-  password: string;
+  password!: string;
 }
 
 export class AuthSessionDataDto {
   @ApiProperty({ example: '12345678-1234-1234-1234-123456789012' })
-  userId: string;
+  userId!: string;
 
   @ApiProperty({ example: 'john.doe@example.com' })
-  email: string;
+  email!: string;
 
   @ApiProperty({ example: 'John Doe' })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     type: String,
@@ -128,23 +131,23 @@ export class AuthSessionDataDto {
   userImage?: string | null;
 
   @ApiProperty({ example: true })
-  isVerified: boolean;
+  isVerified!: boolean;
 
   @ApiProperty({ example: '1234567890' })
-  phoneNumber: string;
+  phoneNumber!: string;
 
   @ApiProperty({ example: 'USER' })
-  role: string;
+  role!: string;
 
   @ApiProperty({
     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
   })
-  accessToken: string;
+  accessToken!: string;
 
   @ApiProperty({
     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
   })
-  refreshToken: string;
+  refreshToken!: string;
 }
 
 export class LoginDataDto extends AuthSessionDataDto {}
@@ -152,54 +155,63 @@ export class RefreshDataDto extends AuthSessionDataDto {}
 
 export class LoginResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'User logged in successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({
     type: () => AuthSessionDataDto,
     description: 'Authenticated session data',
   })
-  data: AuthSessionDataDto;
+  data!: AuthSessionDataDto;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
+}
+
+export class RefreshDto {
+  @ApiPropertyOptional({
+    description: 'Refresh token. Omit when using the refresh_token cookie.',
+  })
+  @IsOptional()
+  @IsString()
+  refreshToken?: string;
 }
 
 export class RefreshResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Access token refreshed successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({
     type: () => AuthSessionDataDto,
     description: 'Refreshed session data',
   })
-  data: AuthSessionDataDto;
+  data!: AuthSessionDataDto;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class verifyEmailDto {
   @ApiProperty({ example: 'john.doe@example.com' })
   @IsEmail()
   @IsNotEmpty()
-  email: string;
+  email!: string;
 
   @ApiProperty({ example: '123456' })
   @IsString()
   @IsNotEmpty()
-  otp: string;
+  otp!: string;
 
   @ApiProperty({
     enum: ['email_verification'],
@@ -208,134 +220,134 @@ export class verifyEmailDto {
   @IsString()
   @IsNotEmpty()
   @IsIn(['email_verification'])
-  type: string;
+  type!: string;
 }
 
 export class VerifyEmailDataDto {
   @ApiProperty({ example: 'john.doe@example.com' })
-  email: string;
+  email!: string;
 
   @ApiProperty({ example: true })
-  isVerified: boolean;
+  isVerified!: boolean;
 }
 
 export class VerifyEmailResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Email verification successful' })
-  message: string;
+  message!: string;
 
   @ApiProperty({
     type: () => VerifyEmailDataDto,
     description: 'Verified email data',
   })
-  data: VerifyEmailDataDto;
+  data!: VerifyEmailDataDto;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class LogoutResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Logout successful' })
-  message: string;
+  message!: string;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class changePasswordDto {
   @ApiProperty({ example: 'OldPassword123' })
   @IsString()
   @IsNotEmpty()
-  oldPassword: string;
+  oldPassword!: string;
 
   @ApiProperty({ example: 'NewPassword123' })
   @IsString()
   @IsNotEmpty()
-  newPassword: string;
+  newPassword!: string;
 }
 
 export class ResetPasswordDto {
   @ApiProperty({ example: 'john.doe@example.com' })
   @IsEmail()
   @IsNotEmpty()
-  email: string;
+  email!: string;
 
   @ApiProperty({ example: '123456' })
   @IsString()
   @IsNotEmpty()
-  otp: string;
+  otp!: string;
 
   @ApiProperty({ example: 'NewPassword123' })
   @IsString()
   @IsNotEmpty()
-  newPassword: string;
+  newPassword!: string;
 }
 
 export class changePasswordResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Password changed successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class ResetPasswordResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Password reset successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class ForgotPasswordDto {
   @ApiProperty({ example: 'john.doe@example.com' })
   @IsEmail()
   @IsNotEmpty()
-  email: string;
+  email!: string;
 }
 
 export class ForgotPasswordResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Password reset email sent successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class ResendOtpDto {
   @ApiProperty({ example: 'john.doe@example.com' })
   @IsEmail()
   @IsNotEmpty()
-  email: string;
+  email!: string;
 
   @ApiProperty({
     enum: ['email_verification', 'forgot_password'],
@@ -344,39 +356,39 @@ export class ResendOtpDto {
   @IsString()
   @IsNotEmpty()
   @IsIn(['email_verification', 'forgot_password'])
-  type: string;
+  type!: string;
 }
 
 export class ResendOtpResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Otp sent successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class GetMeResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'User data retrieved successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({
     type: () => RegisterUserDataDto,
     description: 'Current user profile data',
   })
-  data: RegisterUserDataDto;
+  data!: RegisterUserDataDto;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }

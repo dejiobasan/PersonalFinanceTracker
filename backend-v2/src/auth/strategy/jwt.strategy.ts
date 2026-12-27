@@ -1,6 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { Strategy } from 'passport-jwt';
+import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { Request } from 'express';
 
@@ -18,11 +18,12 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     }
     super({
       jwtFromRequest: (req: Request) => {
-        if (req && req.cookies) {
-          const cookies = req.cookies as AuthCookies;
-          return cookies?.access_token || null;
-        }
-        return null;
+        // Mobile sends a Bearer token, web sends an httpOnly cookie
+        const bearerToken = ExtractJwt.fromAuthHeaderAsBearerToken()(req);
+        if (bearerToken) return bearerToken;
+
+        const cookies = req?.cookies as AuthCookies | undefined;
+        return cookies?.access_token || null;
       },
       secretOrKey: secret,
     });

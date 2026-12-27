@@ -321,9 +321,9 @@ export class AuthService {
     }
   }
 
-  async refresh(req: Request, res: Response) {
-    const cookies = req.cookies as AuthCookies;
-    const refreshToken = cookies.refresh_token;
+  async refresh(req: Request, res: Response, bodyToken?: string) {
+    const cookies = req.cookies as AuthCookies | undefined;
+    const refreshToken = bodyToken || cookies?.refresh_token;
     if (!refreshToken) throw new UnauthorizedException('No refresh token');
 
     try {
