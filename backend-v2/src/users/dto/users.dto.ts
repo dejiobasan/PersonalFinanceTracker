@@ -36,13 +36,13 @@ export class UsersQueryDto {
 
 export class UserListItemDto {
   @ApiProperty({ example: '12345678-1234-1234-1234-123456789012' })
-  userId: string;
+  userId!: string;
 
   @ApiProperty({ example: 'John Doe' })
-  name: string;
+  name!: string;
 
   @ApiProperty({ example: 'john.doe@example.com' })
-  email: string;
+  email!: string;
 
   @ApiProperty({
     type: String,
@@ -50,36 +50,36 @@ export class UserListItemDto {
     required: false,
     nullable: true,
   })
-  userImage: string | null;
+  userImage!: string | null;
 
   @ApiProperty({ example: '1234567890' })
-  phoneNumber: string;
+  phoneNumber!: string;
 
   @ApiProperty({ example: true })
-  isVerified: boolean;
+  isVerified!: boolean;
 
   @ApiProperty({ example: 'USER' })
-  role: string;
+  role!: string;
 
   @ApiProperty({ example: '2026-10-13T19:00:00.000Z' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiProperty({ example: 15 })
-  totalTransactions: number;
+  totalTransactions!: number;
 }
 
 export class PaginationMetaDto {
   @ApiProperty({ example: 1 })
-  total: number;
+  total!: number;
 
   @ApiProperty({ example: 1 })
-  page: number;
+  page!: number;
 
   @ApiProperty({ example: 10 })
-  limit: number;
+  limit!: number;
 
   @ApiProperty({ example: 1 })
-  totalPages: number;
+  totalPages!: number;
 }
 
 export class UsersListDataDto {
@@ -87,33 +87,33 @@ export class UsersListDataDto {
     type: () => [UserListItemDto],
     description: 'List of users',
   })
-  items: UserListItemDto[];
+  items!: UserListItemDto[];
 
   @ApiProperty({
     type: () => PaginationMetaDto,
     description: 'Pagination metadata',
   })
-  meta: PaginationMetaDto;
+  meta!: PaginationMetaDto;
 }
 
 export class UsersListResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Users fetched successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({
     type: () => UsersListDataDto,
     description: 'Paginated users with their transaction counts',
   })
-  data: UsersListDataDto;
+  data!: UsersListDataDto;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class UpdateProfileDto {
@@ -142,13 +142,13 @@ export class UpdateProfileDto {
 
 export class UserProfileDataDto {
   @ApiProperty({ example: '12345678-1234-1234-1234-123456789012' })
-  userId: string;
+  userId!: string;
 
   @ApiProperty({ example: 'john.doe@example.com' })
-  email: string;
+  email!: string;
 
   @ApiProperty({ example: 'John Doe' })
-  name: string;
+  name!: string;
 
   @ApiProperty({
     type: String,
@@ -156,62 +156,62 @@ export class UserProfileDataDto {
     required: false,
     nullable: true,
   })
-  userImage: string | null;
+  userImage!: string | null;
 
   @ApiProperty({ example: '1234567890' })
-  phoneNumber: string;
+  phoneNumber!: string;
 
   @ApiProperty({ example: true })
-  isVerified: boolean;
+  isVerified!: boolean;
 
   @ApiProperty({ example: 'USER' })
-  role: string;
+  role!: string;
 }
 
 export class UpdateProfileResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'Profile updated successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({
     type: () => UserProfileDataDto,
     description: 'Updated user data',
   })
-  data: UserProfileDataDto;
+  data!: UserProfileDataDto;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }
 
 export class DeleteUserDataDto {
   @ApiProperty({ example: 12 })
-  deletedTransactions: number;
+  deletedTransactions!: number;
 
   @ApiProperty({ example: 2 })
-  deletedOtps: number;
+  deletedOtps!: number;
 }
 
 export class DeleteUserResponseDto {
   @ApiProperty({ example: true })
-  success: boolean;
+  success!: boolean;
 
   @ApiProperty({ example: 200 })
-  statusCode: number;
+  statusCode!: number;
 
   @ApiProperty({ example: 'User deleted successfully' })
-  message: string;
+  message!: string;
 
   @ApiProperty({
     type: () => DeleteUserDataDto,
     description: 'Number of records removed',
   })
-  data: DeleteUserDataDto;
+  data!: DeleteUserDataDto;
 
   @ApiProperty({ example: '2026-10-14T07:52:48.000Z' })
-  timestamp: string;
+  timestamp!: string;
 }

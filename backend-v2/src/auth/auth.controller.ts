@@ -14,6 +14,7 @@ import {
   LoginDto,
   RegisterResponseDto,
   LoginResponseDto,
+  RefreshDto,
   RefreshResponseDto,
   VerifyEmailResponseDto,
   verifyEmailDto,
@@ -61,7 +62,8 @@ export class AuthController {
   @ApiCookieAuth('refresh_token')
   @ApiOperation({
     summary: 'Refresh access token',
-    description: 'Issues a new access token using the refresh_token cookie.',
+    description:
+      'Issues a new access token using the refreshToken body field (mobile) or the refresh_token cookie (web).',
   })
   @ApiOkResponse({
     description: 'Access token refreshed',
@@ -70,10 +72,11 @@ export class AuthController {
   @ApiResponse({ status: 401, type: ErrorResponseDto })
   @ApiResponse({ status: 500, type: ErrorResponseDto })
   async refresh(
+    @Body() dto: RefreshDto,
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ) {
-    return this.authService.refresh(req, res);
+    return this.authService.refresh(req, res, dto?.refreshToken);
   }
 
   @Post('verify')
